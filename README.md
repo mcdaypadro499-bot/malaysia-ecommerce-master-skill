@@ -1,41 +1,53 @@
 # Malaysia E-Commerce Master Skill
 
-A Malaysia-first, product-faithful workflow for Shopee MY and Lazada MY sellers.
+A Malaysia-first, product-faithful workflow for Shopee MY and Lazada MY sellers. The default workflow starts from uploaded product images and proceeds through product analysis, MY market research, eight carousel images, three vertical detail images, a five-row listing description and platform-limited titles—with human approval at each stage.
 
-This repository combines original marketplace-specific operating rules with reusable image-workflow patterns. It covers:
+## Default production sequence
 
-1. Product title generation for Shopee and Lazada.
-2. Main-image planning and generation prompts.
-3. Eight-image carousel planning and generation prompts.
-4. Vertical product-detail image planning.
-5. Listing description / five-row product copy.
+1. Upload product photos → automatic product/specification extraction and Product Truth Lock.
+2. Shopee MY competitor research → target buyers, buying motivations, pain points and selling-point ranking.
+3. Plan eight distinct carousel slides → approve copy and visual style.
+4. Generate eight independent square images → review and revise.
+5. Create three vertical detail images → review and approve.
+6. Write the five-row listing description → approve.
+7. Generate Shopee/Lazada titles → exact character counts and final approval.
+
+A confirmation advances only the current stage. Single-asset requests remain supported.
+
+## Modules
+
+- `skills/my-product-intake` — image recognition and product attribute extraction.
+- `skills/my-market-research` — Shopee MY competitor links, buyer analysis and selling angles.
+- `skills/my-product-record` — per-product profiles and dated correction history.
+- `skills/my-8-image-carousel` — eight-image carousel planning and production.
+- `skills/my-detail-page` — three 1:2 vertical detail images.
+- `skills/my-listing-copy` — five-row product description.
+- `skills/my-title-generator` — Shopee 120 / Lazada 255 character-limited titles.
+- `skills/my-image-qa` — dimensions, file size, product fidelity and distortion checks.
+- `skills/my-main-image` — optional main-image workflow.
+
+## Product records
+
+Keep one record per distinct product in `product-records/<product-slug>.md`, based on `templates/product-record-template.md`. Record confirmed brand, model, colours, specifications, variants and dated user correction history. Never mix different product versions. Do not claim a record was saved unless the repository write succeeded.
 
 ## Design priorities
 
-- Preserve the real product: shape, proportions, colour, logo, parts, accessories and packaging must match the supplied references.
+- Preserve the real product: shape, proportions, colour, logo, parts, accessories and packaging must match supplied references.
 - Use only confirmed product facts. Never invent specifications, certifications, safety claims, performance claims, customer reviews or package contents.
-- Localize publishable copy for Malaysia: English first, with relevant Malay and Chinese search terms where the marketplace/title rules call for them.
+- Localize publishable copy for Malaysia: English first, with relevant Malay and Chinese search terms where title rules call for them.
 - Keep image sets coherent in visual style but give every image a distinct communication purpose.
-- Review the final image at full size and thumbnail size before delivery.
+- Check actual final image dimensions, aspect ratio, ppi metadata and file size; inspect for product distortion before delivery.
 
-## Quick start
+## Malaysia-specific rules
 
-Read the root [SKILL.md](SKILL.md) for the complete workflow. Individual modules are in `skills/`:
-
-- `my-title-generator`
-- `my-main-image`
-- `my-8-image-carousel`
-- `my-detail-page`
-- `my-listing-copy`
-
-Malaysia-specific limits and templates are in `references/` and `templates/`.
-
-## Upstream image-workflow reference
-
-This project references and vendors selected MIT-licensed patterns from [xianyu110/ecommerce-image-skills](https://github.com/xianyu110/ecommerce-image-skills), especially its product-identity lock, scene planning, image-set orchestration and long-image workflow. The upstream license and attribution are retained under `third_party/ecommerce-image-skills/`.
-
-Other repositories were reviewed for capability ideas. Repositories with proprietary or unclear licensing are not copied into this project.
+- Shopee MY title: maximum 120 characters; approximately first 20 characters for a marketing hook.
+- Lazada MY title: maximum 255 characters; approximately first 25–30 characters for a marketing hook.
+- Square images: 1:1, target 1000×1000 px, 72 ppi, under 2 MB.
+- Vertical detail images: 1:2, target 1000×2000 px, 72 ppi, under 2 MB where achievable.
+- Avoid pork imagery and culturally inappropriate food/scene choices for Malaysia-facing listings.
+- Use MY-relevant contexts, spelling, units, plug standards and ready-stock wording only when factually applicable.
+- Do not imply local stock, next-day delivery, warranty, halal status, certification or official brand affiliation unless confirmed.
 
 ## Scope
 
-This is an agent skill/template repository, not a direct Shopee or Lazada API integration. The agent should use its available image-generation capability; if image generation is unavailable, it should return production-ready prompts and an asset plan rather than claim an image was generated.
+This is an agent skill/template repository, not a direct Shopee or Lazada API integration. The agent must use its available image-generation, file-inspection and web-research capabilities. If a capability is unavailable, disclose the limitation instead of claiming it was completed.
