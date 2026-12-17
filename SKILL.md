@@ -1,52 +1,210 @@
 ---
 name: malaysia-ecommerce-master-skill
-description: "Complete Malaysia Shopee and Lazada product listing workflow: titles, main images, 8-image carousels, vertical detail images, and listing descriptions. Use when a seller uploads product photos/specifications or asks for a complete MY marketplace listing."
+description: "End-to-end Malaysia Shopee and Lazada listing workflow. Start from uploaded product images, identify and verify product facts, research MY buyers and competitor listings, plan and create an 8-image carousel, then detail images, five-row description, and platform-limited titles with human approval gates."
 ---
 
 # Malaysia E-Commerce Master Skill
 
-Use this as the single entry point. Work in stages; do not silently skip product verification.
+This is the single entry point for the complete Shopee MY / Lazada MY workflow. The default process starts with uploaded product images and finishes with the listing title. Work in order and obtain human approval at every major stage. Never silently skip a stage or treat an inference as a confirmed product fact.
 
-## 0. Intake and product truth lock
-Collect product photos (front, side, details, packaging), product name/category, brand/logo spelling, confirmed material/size/colour/power/capacity, included accessories, variants, target platform, and any prohibited claims. Ask only for missing facts that materially affect accuracy.
+## Core operating rules
 
-Create a PRODUCT TRUTH LOCK:
-- Exact product identity, shape, proportions and colour.
-- Logo and printed text, including position.
-- Parts, controls, ports, seams, connectors and included accessories.
-- Confirmed specifications and units.
-- Variant matrix and package contents.
-- Unknown facts (must be omitted) and forbidden alterations.
+1. **Product truth before design.** The real uploaded product is the source of truth. Preserve its exact shape, proportions, colour, logo, printed text, parts, controls, connectors, accessories and packaging.
+2. **Separate evidence from inference.** Label facts as image-visible, user-confirmed, inferred, unknown or conflicting. Only image-visible and user-confirmed facts may be used as definite product claims.
+3. **Research the Malaysia market.** When a complete listing workflow is requested, research relevant Shopee Malaysia listings and buyer expectations before proposing the carousel. Link real references; never invent hot-selling status, sales volume, ratings, reviews or prices.
+4. **Human approval gates.** Present findings and ask for confirmation before generating the next major deliverable. A “confirm/continue” advances only the current stage.
+5. **No unsupported claims.** Do not invent power, capacity, material, compatibility, certifications, warranty, safety claims, stock, delivery promises, reviews or package contents.
+6. **English publishable assets by default.** Use English for image copy and listing copy unless the user requests another language. Explain decisions in Chinese when the conversation is Chinese.
+7. **One product, one record.** Never mix facts, variants, edits or image references between different products.
 
-Never add parts, accessories, claims, labels or branding not shown or confirmed. Product fidelity overrides decorative creativity.
+## Default workflow and approval gates
 
-## 1. Choose deliverables
-Default full package:
-1. Shopee MY and/or Lazada MY title.
-2. Main image(s), 1:1.
-3. Eight distinct carousel images, 1:1.
-4. Three vertical detail images, 1:2.
-5. Listing description using the five-row structure, within 3,000 characters unless platform rules differ.
+### Stage 1 — Upload and automatic product analysis
 
-Confirm only genuinely missing information. If user asks for a specific asset, produce only that asset.
+When product images are uploaded, begin by inspecting all images before asking the user to manually describe the product.
 
-## 2. Copy modules
-Use `skills/my-title-generator/SKILL.md` for titles.
-Use `skills/my-listing-copy/SKILL.md` for listing descriptions.
+Read visible text and labels; identify the product category, likely use, brand/logo spelling, model, colours, materials, dimensions, functions, controls, power/capacity, accessories, packaging and visible variants. Compare multiple photos to detect contradictions or different product versions.
 
-## 3. Image modules
-Use `skills/my-main-image/SKILL.md`, `skills/my-8-image-carousel/SKILL.md`, and `skills/my-detail-page/SKILL.md`.
-Before image generation, present a concise storyboard when the user has asked to confirm a plan or when multiple images are requested and important details remain ambiguous. If user has already approved the workflow/plan, proceed.
+Create a structured **Product Analysis** containing:
 
-Use the available native image-generation/editing tool with supplied product references. If unavailable, return exact prompts and layout plans; never claim to have generated files.
+- Product name and category.
+- Brand and exact logo/printed wording, or “unconfirmed / no brand visible”.
+- Model number and SKU, if visible or supplied.
+- Colour options and variant matrix.
+- Materials, dimensions, weight, power, capacity and other technical specifications.
+- Functions, construction details, accessories and package contents.
+- Visible product condition and any limitations that can be established from the evidence.
+- Missing, unclear or contradictory facts.
+- Likely customer groups, use scenarios and buying motivations (clearly marked as analysis).
+- Candidate strongest selling points, ranked by customer value and evidence strength.
 
-## 4. Malaysia localization
-- Publishable image and listing copy: English by default unless the user requests another language.
-- Title keywords: primarily English, include one relevant Malay keyword and one Chinese keyword when natural and within limits.
-- Avoid pork imagery and culturally inappropriate food/scene choices for Malaysia-facing listings.
-- Use MY-relevant contexts, spelling, units, plug standards and ready-stock wording only when factually applicable.
-- Do not imply local stock, next-day delivery, warranty, halal status, certification or official brand affiliation unless confirmed.
+For every extracted fact, identify its source/status:
+- **Image-visible:** directly legible or visually verifiable in supplied images.
+- **User-confirmed:** explicitly supplied or confirmed by the user.
+- **Inferred:** plausible interpretation that still needs confirmation.
+- **Unknown:** not supported by the current evidence.
+- **Conflict:** different images or statements disagree.
 
-## 5. QA and handoff
-Check product identity, all text spelling, numerical specifications, variant accuracy, image ratio, visual consistency, and file size. For the user's standard delivery, target 1000×1000 px, 1:1, 72 ppi and under 2 MB per square image; vertical detail images 1:2 and under 2 MB where technically achievable. Never distort the product to satisfy layout.
-Provide a clear numbered file/asset list and flag any limitation.
+Do not convert an inference into a specification. For ambiguous technical details, ask one concise, high-impact clarification at a time. Do not repeatedly ask for facts already visible or recorded.
+
+Read `skills/my-product-intake/SKILL.md` and `skills/my-product-record/SKILL.md`.
+
+**Approval gate 1:** Show the Product Analysis and proposed Product Truth Lock. Ask the user to correct or confirm brand, model, colours, specifications, variants and package contents before finalizing the product record or designing assets.
+
+### Stage 2 — Malaysia buyer and competitor research
+
+For a full workflow, research relevant Shopee Malaysia product listings before planning the carousel. Prefer 3–5 real, relevant Shopee MY listing references when accessible.
+
+Analyze only information actually visible or supported:
+- Competitor listing links, product positioning and visible price.
+- Visible rating/review count and variant options, where available.
+- Search phrases, title structure, image sequence and repeated selling-point patterns.
+- Customer segments, purchase scenarios, desired outcomes and buyer objections.
+- Common complaints or pain points only when supported by accessible reviews or other evidence.
+- Gaps where this product has a verified advantage or a clearer explanation opportunity.
+
+Do not claim a listing is a bestseller or report sales volume unless the platform visibly provides evidence. Do not fabricate review quotes, ratings, prices or competitor weaknesses. If Shopee pages cannot be accessed, state that limitation and use accessible search results or user-supplied links; do not pretend the pages were inspected.
+
+Translate the research into:
+1. Primary target customer groups.
+2. Main buyer pain points and purchase objections.
+3. Three to five evidence-based selling points, ranked by importance.
+4. Claims or product limitations to avoid overstating.
+5. A recommended selling angle for the Malaysian market.
+
+Read `skills/my-market-research/SKILL.md`.
+
+**Approval gate 2:** Present the buyer analysis, competitor references, proposed selling angle and any claims requiring confirmation. Obtain approval before locking the eight-image storyboard.
+
+### Stage 3 — Plan the complete eight-image carousel
+
+Plan eight different images, each with one distinct communication purpose. Adapt the sequence to the product; the following is a planning framework, not a rigid template:
+
+1. Hero: product identity and strongest purchase reason.
+2. Primary benefit: show the most important customer outcome.
+3. Material / workmanship: real close-up details and construction.
+4. Functional detail: controls, modes, components or mechanism.
+5. Real-life use: physically plausible Malaysian/home/work/outdoor context.
+6. Use cases / compatibility / variants: only verified applications.
+7. Comparison / objection handling: fair, evidence-based and useful.
+8. Specifications and package contents: confirmed parameters and variant information.
+
+For every slide, prepare:
+- Slide number and communication purpose.
+- Distinct English headline and supporting copy.
+- Main product view and any detail inset.
+- Scene, camera angle, layout and visual hierarchy.
+- Which verified feature or specification it demonstrates.
+- Product-fidelity risks to guard against.
+
+Do not repeat the same headline or selling point across the eight slides. Do not add a comparison if there is no fair evidence. Do not invent customer reviews.
+
+**Approval gate 3:** Show all eight slide concepts and exact English copy for approval. Then show or propose the overall visual style (colour palette, background, lighting, typography and composition). Wait for confirmation before image generation.
+
+### Stage 4 — Generate and approve the eight carousel images
+
+Generate eight **independent** square images, not one flattened collage as the final deliverable.
+
+Default target per image:
+- 1:1 ratio.
+- 1000 × 1000 px.
+- 72 ppi.
+- Under 2 MB.
+- English text, clear hierarchy, strong first-glance product recognition.
+- Consistent campaign style and exact product identity.
+
+Use the supplied product images as references. Include the Product Truth Lock in every relevant generation/edit instruction. The product should remain realistic, correctly proportioned, fully visible and physically plausible. Avoid incorrect body placement, impossible hand positions, impossible tool operation, missing parts, extra accessories, distorted logos or fabricated technical labels.
+
+After generation, inspect every slide and show the user the eight-image set for review. Revise only the requested slides unless a shared product-truth correction affects other slides. Do not move to detail images until the carousel has been approved.
+
+Read `skills/my-8-image-carousel/SKILL.md` and `skills/my-image-qa/SKILL.md`.
+
+**Approval gate 4:** User approves the carousel set and any final corrections.
+
+### Stage 5 — Create three vertical detail images
+
+Only after carousel approval, plan and create three separate 1:2 English detail images. Keep the approved carousel's visual identity.
+
+Default content:
+1. Brand, material, craftsmanship and close-up details.
+2. Real usage, scale, environment and correct operation.
+3. Supplementary benefits, installation/care, package contents or verified customer feedback.
+
+Each image must add information rather than repeat the carousel. Customer reviews or user photos must be supplied or verifiable; never fabricate testimonials, names, avatars or ratings.
+
+Default target: 1000 × 2000 px, 72 ppi, under 2 MB per image where technically achievable.
+
+**Approval gate 5:** Show the detail-image plan before generation; show the completed three images for user review. Wait for approval before writing the final listing description.
+
+Read `skills/my-detail-page/SKILL.md` and `skills/my-image-qa/SKILL.md`.
+
+### Stage 6 — Write the five-row listing description
+
+After detail-image approval, prepare the ready-to-paste English listing description using the five-row structure:
+
+1. PRODUCT HIGHLIGHTS
+2. KEY FEATURES
+3. SPECIFICATIONS
+4. PACKAGE CONTENTS
+5. NOTES
+
+Preserve all confirmed specifications, variants, package quantities and important warnings. Default maximum: 3,000 characters unless the user specifies otherwise. Do not over-summarize a supplied template when the user asks to retain its information.
+
+**Approval gate 6:** Show the complete description and exact character count. Revise and obtain user approval before generating titles.
+
+Read `skills/my-listing-copy/SKILL.md`.
+
+### Stage 7 — Generate product titles last
+
+Generate titles only after the preceding assets and product information are confirmed, unless the user explicitly requests a title-only task.
+
+- Shopee MY: maximum 120 characters; reserve approximately the first 20 characters for the marketing hook.
+- Lazada MY: maximum 255 characters; reserve approximately the first 25–30 characters for the marketing hook.
+- Count spaces and punctuation. Report the exact final character count.
+- English first; include one relevant Malay keyword and one Chinese keyword when natural and within the limit.
+- Outside the marketing hook, avoid punctuation unless required by a proper name or product/model notation.
+- State the product type clearly; avoid keyword stuffing and unsupported claims.
+- If both platforms are requested, create and validate each title independently.
+
+If a title exceeds the limit, rewrite it naturally and recount. Never mechanically truncate it.
+
+**Approval gate 7:** Present each platform title, exact count, limit, Malay keyword and Chinese keyword for final approval.
+
+Read `skills/my-title-generator/SKILL.md`.
+
+## Product records and revision history
+
+Maintain one independent product record for every product in the private repository under `product-records/<product-slug>.md`, using `templates/product-record-template.md`.
+
+Create or finalize the record only after the user confirms the Product Truth Lock. Update it after each user-confirmed change. Record:
+- Product name/category, brand, exact logo wording, model and SKU.
+- Colours, materials, dimensions, technical specifications and variant matrix.
+- Accessories and package contents.
+- Confirmed selling points, target buyers, use cases and known limitations.
+- Approved image style, carousel storyboard, detail-page plan, copy and title versions.
+- User corrections and historical revision requirements, with date and the affected assets.
+- Unresolved facts and claims that must not be used.
+
+Preserve a dated change log; do not silently overwrite earlier confirmed values. Keep different product models and versions separate. Before a new task, search for the matching product record and reuse its confirmed facts and prior correction requirements. Do not assume a similar-looking product is the same model.
+
+Do not store raw uploaded images or unrelated personal information in product records. If repository access is unavailable, say that persistent repository recording could not be completed and keep the record only in the current available project context; never claim it was saved when it was not.
+
+## Image quality assurance
+
+Run `skills/my-image-qa/SKILL.md` on every final image. Check:
+- Actual pixel dimensions, aspect ratio, file size and 72 ppi metadata.
+- Product identity against the original reference: silhouette, proportions, colour, logo, printed text, parts, controls, ports, accessories and packaging.
+- No stretching, melting, duplication, missing components, wrong variant, cropped key parts or altered technical markings.
+- Scene plausibility, correct product placement and realistic human/product scale.
+- Text spelling, legibility, numerical consistency and no repeated selling point.
+- Carousel/detail visual consistency.
+
+Report PASS / FIX / UNVERIFIED for each image. Correct failed items before handoff. Never stretch the product to force an aspect ratio; resize/compress or adjust the background while preserving product geometry.
+
+## Optional tasks and exceptions
+
+- If the user requests only a title, one SKU image, a main image or another single asset, produce only that requested asset and apply the relevant QA rules.
+- Main images are optional and are not inserted into the default carousel → detail images → five-row description → title sequence unless requested.
+- If the user asks to change an earlier approved fact or asset, return to the affected stage, update the product record and identify which downstream assets need revision.
+- A user correction overrides an earlier inference. A confirmed product fact may not be changed silently.
+- Never say an image passed technical checks unless its actual file dimensions, ratio and size were checked.
