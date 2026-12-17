@@ -1,25 +1,26 @@
 # Malaysia E-Commerce Master Skill
 
-A Malaysia-first, product-faithful workflow for Shopee MY and Lazada MY sellers. The default workflow starts from uploaded product images and proceeds through product analysis, MY market research, eight carousel images, three vertical detail images, a five-row listing description and platform-limited titles—with human approval at each stage.
+A Malaysia-first, product-faithful workflow for Shopee MY and Lazada MY sellers. The default workflow starts from uploaded product images and proceeds through product analysis, MY market research, eight carousel images (with a mandatory one-image prototype review before full generation), three vertical detail images, a five-row listing description and platform-limited titles—with human approval at each stage.
 
 ## Default production sequence
 
 1. Upload product photos → automatic product/specification extraction and Product Truth Lock.
 2. Shopee MY competitor research → target buyers, buying motivations, pain points and selling-point ranking.
 3. Plan eight distinct carousel slides → approve copy and visual style.
-4. Generate eight independent square images → review and revise.
-5. Create three vertical detail images → review and approve.
-6. Write the five-row listing description → approve.
-7. Generate Shopee/Lazada titles → exact character counts and final approval.
+4. Generate exactly one carousel prototype → review and revise until approved.
+5. User explicitly sends **“确认生成”** → generate the full eight-image set.
+6. Create three vertical detail images → review and approve.
+7. Write the five-row listing description → approve.
+8. Generate Shopee/Lazada titles → exact character counts and final approval.
 
-A confirmation advances only the current stage. Single-asset requests remain supported.
+The prototype approval and the command to generate the full eight-image set are separate checkpoints. Do not generate the other seven images before the user explicitly authorizes full production. A confirmation advances only the current stage. Single-asset requests remain supported.
 
 ## Modules
 
 - `skills/my-product-intake` — image recognition and product attribute extraction.
 - `skills/my-market-research` — Shopee MY competitor links, buyer analysis and selling angles.
 - `skills/my-product-record` — per-product profiles and dated correction history.
-- `skills/my-8-image-carousel` — eight-image carousel planning and production.
+- `skills/my-8-image-carousel` — eight-image storyboard, prototype review and full carousel production.
 - `skills/my-detail-page` — three 1:2 vertical detail images.
 - `skills/my-listing-copy` — five-row product description.
 - `skills/my-title-generator` — Shopee 120 / Lazada 255 character-limited titles.
