@@ -1,6 +1,6 @@
 ---
 name: my-8-image-carousel
-description: "Create an eight-image Shopee Malaysia or Lazada Malaysia product carousel with distinct English messages, buyer-led selling points, realistic use scenes and a verified final specification image."
+description: "Create an eight-image Shopee Malaysia or Lazada Malaysia product carousel with buyer-led selling points, but first generate one visual prototype for user review and wait for explicit confirmation before generating the full set."
 ---
 
 # MY Eight-Image Carousel
@@ -35,22 +35,51 @@ For every slide define:
 
 Do not repeat the same benefit or headline across the eight slides. Avoid generic filler such as “Best Quality” when a concrete product benefit is available.
 
+## Mandatory prototype-before-full-set workflow
+
+Never generate all eight carousel images immediately after storyboard approval. The prototype checkpoint is mandatory.
+
+### A. Storyboard and style approval
+
+1. Present the eight slide concepts, exact English headlines and supporting copy.
+2. Confirm the overall visual style: palette, background, lighting, typography, product scale, layout and scene treatment.
+3. Wait for user approval before generating a prototype.
+
+### B. Generate one prototype image
+
+1. Generate exactly **one** prototype image. Default to slide 1 / hero so the user can judge the overall style and product presentation. If a different slide better demonstrates a critical feature or challenging use scene, explain the reason and choose that slide.
+2. Use the real product references and confirmed Product Truth Lock. The sample should be a real image preview, not just a text-only wireframe.
+3. Make it representative of the intended final set: square composition, English copy, product scale, palette, lighting, typography and visual hierarchy.
+4. Present the sample and ask the user to review:
+   - Product identity, proportions, colour and logo.
+   - Headline, supporting copy and selling-point accuracy.
+   - Product placement and scene realism.
+   - Layout, font treatment, colour palette and visual hierarchy.
+   - Correct parts, accessories and variant.
+5. Do not generate any of the other seven images while waiting for approval.
+
+### C. Revision loop and explicit release command
+
+- If the user rejects the sample or requests changes, regenerate **only the prototype** according to the feedback. Preserve all approved elements and change only what the user asked to change.
+- Present the revised prototype and request another review. Repeat until the user approves.
+- If the user says “approved” / “通过” but does not authorize full production, ask for the explicit command **“确认生成”**.
+- Only after the user says **“确认生成”** or gives an equally clear instruction to create the full eight-image set may you proceed to the full set.
+- Do not interpret approval of the sample, silence, or a vague acknowledgement as permission to generate all eight.
+
+### D. Generate the full eight-image set
+
+After explicit release:
+1. Generate eight independent square images, not one flattened collage.
+2. Reuse the approved prototype as slide 1 when it is the hero and suitable as a final asset. Otherwise use it as the style blueprint and create a final slide 1 that meets the approved storyboard.
+3. Generate the remaining slides according to the approved storyboard.
+4. Maintain the approved style and exact Product Truth Lock throughout.
+5. Present all eight images for review. Revise requested slides and rerun QA before handoff.
+
 ## Visual rules
 
 Use a coherent palette, lighting and typography. Product remains accurate, fully visible and correctly scaled. Show connectors inserted into correct ports, wearable items on correct body locations, ropes/hooks under physically plausible tension, furniture with realistic proportions, and tools in safe and correct use. No impossible anatomy or unsafe demonstration.
 
 Use the exact Product Truth Lock in every generation/edit instruction. Do not alter logo, printed wording, product geometry, controls, accessories or colour. A scene must demonstrate a function in a physically plausible way.
-
-## Human confirmation sequence
-
-1. Present product analysis and research summary; confirm facts and selling angle.
-2. Present all eight slide concepts and exact English copy; wait for approval.
-3. Confirm overall visual style; wait for approval.
-4. Generate the eight independent images.
-5. Show the full set for review and revise the specific slides requested.
-6. Run image QA and only deliver files that pass or clearly mark limitations.
-
-A confirmation advances only the current stage. If the user changes a confirmed product fact, update the product record and review every affected slide.
 
 ## Final slide
 
@@ -58,4 +87,4 @@ Include only confirmed model, dimensions, material, power/capacity, colour/varia
 
 ## QA
 
-Run `skills/my-image-qa/SKILL.md`. Review all eight at thumbnail and full size. Check numbering, no duplicate copy, product consistency, no missing parts, spelling, factual accuracy, scene realism, exact square dimensions, 72 ppi metadata and file size. Do not claim a check passed without inspecting the actual final file.
+Run `skills/my-image-qa/SKILL.md`. Review the prototype for product fidelity, layout, text and scene realism before approval. Review all eight final images at thumbnail and full size. Check numbering, no duplicate copy, product consistency, no missing parts, spelling, factual accuracy, scene realism, exact square dimensions, 72 ppi metadata and file size. Do not claim a check passed without inspecting the actual final file.
