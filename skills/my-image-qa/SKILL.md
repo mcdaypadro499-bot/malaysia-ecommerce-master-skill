@@ -9,11 +9,14 @@ Run this module on every final carousel image and detail image. Check actual fil
 
 ## Technical checks
 
-### Square carousel images
+### Final square carousel images — mandatory pass criteria
 - Exact aspect ratio: 1:1.
-- Target dimensions: 1000 × 1000 px.
-- Target resolution metadata: 72 ppi.
-- File size: under 2 MB per image.
+- Exact dimensions: 1000 × 1000 px per image (not merely a target).
+- Exact resolution metadata: 72 ppi.
+- File size: no greater than 2 MB per image.
+- Eight independent image files; never one combined collage, grid or sprite sheet.
+
+The three style samples should also be delivered as three separate images. Prefer the same square 1000 × 1000 px, 72 ppi and ≤2 MB specification for the samples so they can be compared at final-use scale.
 
 ### Vertical detail images
 - Exact aspect ratio: 1:2.
@@ -23,7 +26,7 @@ Run this module on every final carousel image and detail image. Check actual fil
 
 Read actual pixel dimensions, file size and resolution metadata with an available image/file inspection tool. If generated images are a different size, resize and compress without stretching or deforming the product. Preserve aspect ratio. Use background extension/padding or a carefully planned crop; never crop off important product parts to force a ratio. If a 72 ppi tag is missing, set the metadata without changing image geometry.
 
-If the file exceeds 2 MB, optimize/compress it and re-check. Do not claim it meets the limit until the final file has been measured.
+If a final carousel file exceeds 2 MB or has incorrect dimensions/metadata, optimize/compress, resize or set metadata as needed, then re-check. Preserve aspect ratio and product geometry. Do not mark PASS or hand off the final carousel until all eight separate files meet every mandatory criterion. If a technical property cannot be inspected or corrected with available tools, mark UNVERIFIED and clearly disclose the limitation.
 
 ## Product fidelity / distortion checks
 
@@ -53,6 +56,7 @@ Do not accept a visually attractive image if the product is distorted or the sce
 
 For every image, report:
 - File name / slide number.
+- Confirm that it is a separate image file (not a panel in a collage).
 - Pixel dimensions and aspect ratio.
 - PPI metadata.
 - File size.
