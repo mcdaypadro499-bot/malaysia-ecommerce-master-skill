@@ -1,6 +1,6 @@
 ---
 name: malaysia-ecommerce-master-skill
-description: "End-to-end Malaysia Shopee and Lazada listing workflow. Start from uploaded product images, identify and verify product facts, research MY buyers and competitor listings, plan an 8-image carousel, create and approve one visual prototype before generating the full carousel, then detail images, five-row description, and platform-limited titles with human approval gates."
+description: "End-to-end Malaysia Shopee and Lazada listing workflow. Start from uploaded product images, verify product facts and MY market positioning, plan an 8-image carousel, present exactly three distinct visual style samples for user selection, then create eight independent 1000×1000 px, 72 ppi images under 2 MB each, followed by detail images, five-row description and platform-limited titles."
 ---
 
 # Malaysia E-Commerce Master Skill
@@ -13,7 +13,7 @@ This is the single entry point for the complete Shopee MY / Lazada MY workflow. 
 2. **Separate evidence from inference.** Label facts as image-visible, user-confirmed, inferred, unknown or conflicting. Only image-visible and user-confirmed facts may be used as definite product claims.
 3. **Research the Malaysia market.** When a complete listing workflow is requested, research relevant Shopee Malaysia listings and buyer expectations before proposing the carousel. Link real references; never invent hot-selling status, sales volume, ratings, reviews or prices.
 4. **Human approval gates.** Present findings and ask for confirmation before generating the next major deliverable. A “confirm/continue” advances only the current stage. Do not treat approval of a storyboard or prototype as approval to skip later checkpoints.
-5. **Prototype before full carousel.** After the eight-slide storyboard and overall visual style are approved, generate exactly one carousel prototype image for review. Do not generate the remaining seven images until the user approves the prototype and explicitly sends “确认生成” (or an equally unambiguous instruction).
+5. **Three style samples before full carousel.** After the eight-slide storyboard is approved, generate exactly three distinct style sample images as three separate files. The user selects one style; that selection authorizes production of the full set. Do not generate the eight final slides before a style is selected.
 6. **No unsupported claims.** Do not invent power, capacity, material, compatibility, certifications, warranty, safety claims, stock, delivery promises, reviews or package contents.
 7. **English publishable assets by default.** Use English for image copy and listing copy unless the user requests another language. Explain decisions in Chinese when the conversation is Chinese.
 8. **One product, one record.** Never mix facts, variants, edits or image references between different products.
@@ -102,49 +102,44 @@ Do not repeat the same headline or selling point across the eight slides. Do not
 
 **Approval gate 3:** Show all eight slide concepts and exact English copy for approval. Then show or propose the overall visual style (colour palette, background, lighting, typography and composition). Wait for confirmation before generating the prototype.
 
-### Stage 4 — Prototype review, then generate the full eight-image carousel
+### Stage 4 — Three style samples, user selection, then the full eight-image carousel
 
-This is a mandatory two-step gate. Never jump directly from the storyboard to all eight final images.
+This is a mandatory style-selection gate. Never jump directly from the storyboard to the eight final images.
 
-#### Stage 4A — Generate one prototype / visual blueprint
+#### Stage 4A — Generate exactly three distinct style samples
 
-After the user approves the eight-slide storyboard and visual style:
+After the user approves the eight-slide storyboard:
 
-1. Generate **one** sample image only. Default to the hero / first carousel slide so the user can judge the overall campaign style and product presentation. If another slide is clearly more representative of a difficult product scene or critical detail, explain why and use that slide as the prototype.
-2. The prototype must use the actual uploaded product references and the confirmed Product Truth Lock.
-3. Use the intended final 1:1 composition, English copy, product scale, palette, background, lighting, typography and layout. It should be a meaningful visual sample, not just a text mockup.
-4. Ask the user to review: product fidelity, logo/model, headline and copy, colour, layout, visual hierarchy, scene realism, usage position, accessories and overall style.
-5. Do not generate the other seven images while prototype approval is pending.
+1. Generate exactly **three** visual style samples, labelled Style A, Style B and Style C. Each sample must be its own separate square image file; do not combine the three options into one collage or contact sheet.
+2. Use the same confirmed product reference, comparable product angle/scale and core sample headline across the three options wherever practical, so the user can compare the visual style rather than different product content.
+3. Make the three options meaningfully different in visual direction, such as palette, background, lighting, typography, composition and graphic treatment. Choose directions suited to the product and Malaysia marketplace; do not reuse generic styles blindly.
+4. Preserve the exact uploaded product and Product Truth Lock in every sample. Do not redesign the product, alter its logo, parts, proportions, colour or accessories.
+5. Present the three samples together with short labels describing each style. Ask the user to select A, B or C, or give specific revision instructions.
+6. Do not create any of the eight final carousel images until the user selects a style.
 
-**Prototype approval loop:**
-- If the user says it is approved but does not explicitly request the full set, ask them to send “确认生成” before proceeding.
-- Only when the user explicitly says **“确认生成”** (or gives an equally unambiguous instruction to generate the full eight-image set) may Stage 4B begin.
-- If the user rejects the prototype or requests changes, revise only the prototype according to the user's feedback and present the new sample for review. Keep looping until approved.
-- Preserve all approved aspects when revising; change only the requested elements unless the user asks for a broader redesign.
-- Record confirmed style decisions and product corrections in the product record.
+**Style selection and revision loop:**
+- If the user asks for changes, revise only the relevant style sample(s) or regenerate the three options if requested. Preserve already approved product facts and any visual elements the user has accepted.
+- If the user selects Style A, B or C, that selection authorizes production of the full eight-image set. If the user explicitly says not to generate yet, wait.
+- If the user rejects all three, ask for or apply their style direction and present three revised style options. Do not start the final set until one is selected.
+- Record the selected style and the user's specific visual corrections in the product record.
 
 #### Stage 4B — Generate the complete eight-image set
 
-After explicit “确认生成”:
+After the user selects one of the three style samples:
 
-1. Generate eight **independent** square carousel images, not one flattened collage.
-2. Reuse the approved prototype as slide 1 when it is the hero slide and is suitable as a final asset. If it is only a style reference or needs final refinement, use it as the visual blueprint and produce the final slide 1 accordingly.
-3. Generate the remaining slides in the approved storyboard, maintaining the approved campaign style and exact Product Truth Lock.
-4. Default target per final image:
-   - 1:1 ratio.
-   - 1000 × 1000 px.
-   - 72 ppi.
-   - Under 2 MB.
-   - English text, clear hierarchy, strong first-glance product recognition.
-   - Consistent campaign style and exact product identity.
-5. After generation, inspect every slide and show the user the complete set for review. Revise only the requested slides unless a shared product-truth correction affects other slides.
-6. Do not move to detail images until the complete carousel set has been approved.
-
-Use the supplied product images as references. Include the Product Truth Lock in every relevant generation/edit instruction. The product should remain realistic, correctly proportioned, fully visible and physically plausible. Avoid incorrect body placement, impossible hand positions, impossible tool operation, missing parts, extra accessories, distorted logos or fabricated technical labels.
-
-Read `skills/my-8-image-carousel/SKILL.md` and `skills/my-image-qa/SKILL.md`.
-
-**Approval gate 4:** The user first approves the one-image prototype, then explicitly says “确认生成” to authorize the full eight-image set, and finally approves the completed set and any final corrections.
+1. Generate eight **independent image files**, one image per carousel slide. Never deliver a single 2×4 grid, collage, sprite sheet or combined image as the final carousel.
+2. Use the selected sample as the visual style blueprint. Refine the layout, typography, lighting, product presentation and information hierarchy for each slide while maintaining a coherent campaign style.
+3. Follow the approved eight-slide storyboard. Every slide must have a distinct communication purpose, unique main copy and accurate product information.
+4. Every final carousel image must meet all of these requirements:
+   - Exact 1:1 aspect ratio.
+   - Exact 1000 × 1000 pixel dimensions.
+   - 72 ppi resolution metadata.
+   - File size no greater than 2 MB per image.
+   - English text by default, clear mobile-first hierarchy and strong product recognition.
+   - Exact product identity and consistency with the selected style.
+5. If image generation returns another size or a combined layout, process each slide into a separate file. Resize/crop/pad and compress without stretching or deforming the product; set 72 ppi metadata; then inspect the actual output files again.
+6. Present all eight separate files for review. Revise requested slides and rerun QA before handoff.
+7. Do not move to detail images until the complete eight-image set has been approved.
 
 ### Stage 5 — Create three vertical detail images
 
@@ -217,7 +212,7 @@ Do not store raw uploaded images or unrelated personal information in product re
 ## Image quality assurance
 
 Run `skills/my-image-qa/SKILL.md` on every final image. Check:
-- Actual pixel dimensions, aspect ratio, file size and 72 ppi metadata.
+- For every final carousel image, verify exact 1000 × 1000 px dimensions, 1:1 aspect ratio, 72 ppi metadata and file size ≤2 MB; verify each slide is a separate file.
 - Product identity against the original reference: silhouette, proportions, colour, logo, printed text, parts, controls, ports, accessories and packaging.
 - No stretching, melting, duplication, missing components, wrong variant, cropped key parts or altered technical markings.
 - Scene plausibility, correct product placement and realistic human/product scale.
